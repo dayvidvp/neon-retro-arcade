@@ -198,7 +198,7 @@
         used.add('o' + r.id);
         const lic = (r.license || '').toLowerCase();
         const license = lic === 'cc0' ? 'CC0' : lic === 'pdm' ? 'Public Domain' : `CC ${lic.toUpperCase()} ${r.license_version || ''}`.trim();
-        return { img, credit: { title: r.title, author: r.creator || 'onbekend', license, licenseUrl: r.license_url, url: r.foreign_landing_url, source: 'Openverse' } };
+        return { img, credit: { title: r.title, author: r.creator || NeonI18n.t('pn.credit.unknown'), license, licenseUrl: r.license_url, url: r.foreign_landing_url, source: 'Openverse' } };
       } catch (e) { /* try next */ }
     }
     throw new Error('No usable Openverse results');
@@ -235,23 +235,23 @@
         img,
         credit: {
           title: file.name,
-          author: 'Eigen wallpaper',
-          license: 'Lokaal bestand',
+          author: NeonI18n.t('pn.credit.own'),
+          license: NeonI18n.t('pn.credit.localFile'),
           licenseUrl: null,
           url: null,
-          source: 'Mijn wallpaper-map'
+          source: NeonI18n.t('pn.credit.folder')
         }
       });
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        reject(new Error('Kon lokaal bestand niet laden: ' + file.name));
+        reject(new Error('Could not load local file: ' + file.name));
       };
       img.src = url;
     });
   }
 
   async function fetchLocalWallpaper() {
-    if (!localFiles.length) throw new Error('Geen lokale afbeeldingen geselecteerd');
+    if (!localFiles.length) throw new Error('No local images selected');
     if (localIndex >= localFiles.length) {
       localIndex = 0;
       shuffle(localFiles);
@@ -267,7 +267,7 @@
           try { return await fetchLocalWallpaper(); } catch (e) { console.warn(e); }
         } else {
           // Geen bestanden geselecteerd, meld dit vriendelijk en val terug op Picsum
-          console.warn('Geen lokale wallpapers gekozen; terugval op willekeurige foto.');
+          console.warn('No local wallpapers selected; falling back to a random photo.');
         }
       }
       if (S.source === 'openverse' && S.theme.trim()) {
@@ -380,18 +380,18 @@
 
   // ---- Minion catalogue: new types are introduced as the levels progress.
   const MINIONS = {
-    spider: { name: 'Spin',      from: 1, r: 2.5, speed: 0.40, pts: 500,  color: '#7dff6b' },
-    bat:    { name: 'Vleermuis', from: 2, r: 2.2, speed: 0.62, pts: 700,  color: '#b48cff' },
-    slime:  { name: 'Slijmbal',  from: 3, r: 3.0, speed: 0.22, pts: 600,  color: '#3dffb8' },
-    snake:  { name: 'Slang',     from: 4, r: 2.0, speed: 0.45, pts: 1200, color: '#ffb02e' },
-    wasp:   { name: 'Wesp',      from: 5, r: 2.0, speed: 0.42, pts: 1000, color: '#ffe94d' },
-    ghost:  { name: 'Spook',     from: 6, r: 3.0, speed: 0.16, pts: 0,    color: '#d8f6ff' },
+    spider: { from: 1, r: 2.5, speed: 0.40, pts: 500,  color: '#7dff6b' },
+    bat:    { from: 2, r: 2.2, speed: 0.62, pts: 700,  color: '#b48cff' },
+    slime:  { from: 3, r: 3.0, speed: 0.22, pts: 600,  color: '#3dffb8' },
+    snake:  { from: 4, r: 2.0, speed: 0.45, pts: 1200, color: '#ffb02e' },
+    wasp:   { from: 5, r: 2.0, speed: 0.42, pts: 1000, color: '#ffe94d' },
+    ghost:  { from: 6, r: 3.0, speed: 0.16, pts: 0,    color: '#d8f6ff' },
   };
   // ---- Bosses rotate per level, each with its own trick.
   const BOSSES = [
-    { kind: 'queen',  name: 'Spinnenkoningin', r: 6,   speed: 0.30 }, // lunges at you
-    { kind: 'eye',    name: 'Het Oog',         r: 5.5, speed: 0.26 }, // shoots at your line
-    { kind: 'kraken', name: 'De Kraak',        r: 5.5, speed: 0.22 }, // tentacles grow & shrink
+    { kind: 'queen',  r: 6,   speed: 0.30 }, // lunges at you
+    { kind: 'eye',    r: 5.5, speed: 0.26 }, // shoots at your line
+    { kind: 'kraken', r: 5.5, speed: 0.22 }, // tentacles grow & shrink
   ];
 
   function makeMinion(kind, x, y) {
@@ -566,7 +566,7 @@
     pctVisuals.push({
       x, y, pct, pts, bbox,
       text: `+${pct.toFixed(1)}%`,
-      sub: big ? '★ MEGA CLAIM! ★' : `+${pts.toLocaleString('nl-NL')} PTS`,
+      sub: big ? NeonI18n.t('pn.mega') : NeonI18n.t('pn.pts', { n: pts.toLocaleString(NeonI18n.locale()) }),
       color: big ? '#ff3df2' : pct >= 5 ? '#00f0ff' : '#ffe94d',
       life: 1.0,
       age: 0,
@@ -590,11 +590,11 @@
 
   // ---------------------------------------------------------------- power-ups & near-miss
   const POWERUP_TYPES = [
-    { type: 'freeze', label: 'FREEZE!', icon: '❄️', color: '#6beaff' },
-    { type: 'speed',  label: 'HYPER SPEED!', icon: '⚡', color: '#ffe94d' },
-    { type: 'shield', label: 'SHIELD!', icon: '🛡️', color: '#ffb02e' },
-    { type: 'time',   label: '+15 SEC!', icon: '⏳', color: '#7dff6b' },
-    { type: 'bomb',   label: 'BOMB!',   icon: '💣', color: '#ff4d6d' },
+    { type: 'freeze', icon: '❄️', color: '#6beaff' },
+    { type: 'speed',  icon: '⚡', color: '#ffe94d' },
+    { type: 'shield', icon: '🛡️', color: '#ffb02e' },
+    { type: 'time',   icon: '⏳', color: '#7dff6b' },
+    { type: 'bomb',   icon: '💣', color: '#ff4d6d' },
   ];
 
   function makePowerUp() {
@@ -609,7 +609,6 @@
     return {
       x, y,
       type: pDef.type,
-      label: pDef.label,
       icon: pDef.icon,
       color: pDef.color,
       r: 3.5,
@@ -620,7 +619,7 @@
   function activatePowerUp(pu) {
     sfx.powerup();
     burst(pu.x * CELL, pu.y * CELL, pu.color, 45, 4);
-    floater(pu.x * CELL, pu.y * CELL - 14, `${pu.icon} ${pu.label}`, pu.color);
+    floater(pu.x * CELL, pu.y * CELL - 14, `${pu.icon} ${NeonI18n.t('pn.pu.' + pu.type)}`, pu.color);
 
     switch (pu.type) {
       case 'freeze':
@@ -657,7 +656,7 @@
           S.percent = (claimed - BORDER) / INTERIOR;
           const bPts = bCount * 30 * S.level * S.multiplier;
           S.score += bPts;
-          floater(pu.x * CELL, pu.y * CELL + 12, `BOMB +${bPts}`, '#ff4d6d');
+          floater(pu.x * CELL, pu.y * CELL + 12, NeonI18n.t('pn.bomb', { n: bPts }), '#ff4d6d');
           burst(pu.x * CELL, pu.y * CELL, '#ff4d6d', 60, 5);
           updateHUD();
           if (S.percent >= TARGET) levelClear();
@@ -681,7 +680,7 @@
         const pts = 1000 * S.multiplier;
         S.score += pts;
         sfx.nearmiss();
-        floater(player.x * CELL, player.y * CELL - 18, `⚡ NEAR MISS! +${pts}`, '#ffe94d');
+        floater(player.x * CELL, player.y * CELL - 18, NeonI18n.t('pn.nearMiss', { n: pts }), '#ffe94d');
         burst(player.x * CELL, player.y * CELL, '#ffe94d', 22, 3);
         S.shake = Math.max(S.shake, 6);
         updateHUD();
@@ -893,7 +892,7 @@
         const d = MINIONS[m.kind], p = d.pts * S.level;
         killed++; killPts += p;
         burst(m.x * CELL, m.y * CELL, d.color, 40, 4);
-        floater(m.x * CELL, m.y * CELL, `${d.name} +${p}`, d.color);
+        floater(m.x * CELL, m.y * CELL, `${NeonI18n.t('pn.minion.' + m.kind)} +${p}`, d.color);
         return false;
       }
       return true;
@@ -925,7 +924,7 @@
         multEl.classList.add('boost');
         setTimeout(() => multEl.classList.remove('boost'), 500);
       }
-      floater(player.x * CELL, player.y * CELL - 26, `STREAK x${S.multiplier}!`, '#ff8a00');
+      floater(player.x * CELL, player.y * CELL - 26, NeonI18n.t('pn.streak', { n: S.multiplier }), '#ff8a00');
     } else if (pctGained < 2.0 && S.multiplier > 1) {
       S.multiplier = 1;
     }
@@ -967,7 +966,7 @@
       player.hasShield = false;
       sfx.shieldBreak();
       burst(player.x * CELL, player.y * CELL, '#ffb02e', 50, 4);
-      floater(player.x * CELL, player.y * CELL - 16, '🛡️ SHIELD SAVED!', '#ffb02e');
+      floater(player.x * CELL, player.y * CELL - 16, NeonI18n.t('pn.shieldSaved'), '#ffb02e');
       S.shake = 12;
       player.invuln = 100;
       return;
@@ -995,7 +994,7 @@
   }
 
   function updateHUD() {
-    document.getElementById('score').textContent = S.score.toLocaleString('nl-NL');
+    document.getElementById('score').textContent = S.score.toLocaleString(NeonI18n.locale());
     document.getElementById('level').textContent = S.level;
     const mEl = document.getElementById('mult');
     if (mEl) mEl.textContent = 'x' + S.multiplier;
@@ -1011,7 +1010,7 @@
     const pct = Math.max(0, Math.min(100, S.percent * 100));
     document.getElementById('pct').textContent = pct.toFixed(1) + '%';
     document.getElementById('bar-fill').style.width = pct + '%';
-    document.getElementById('hiscore').textContent = Math.max(S.hiscore, S.score).toLocaleString('nl-NL');
+    document.getElementById('hiscore').textContent = Math.max(S.hiscore, S.score).toLocaleString(NeonI18n.locale());
     document.getElementById('credit').innerHTML = S.state === 'menu' ? '' : creditHTML(false);
     updateGalleryCount();
   }
@@ -1032,7 +1031,7 @@
     S.emergency = false; S.emergencySpawned = false; S.lastAlertSec = 0;
     const bt = BOSSES[(L - 1) % BOSSES.length];
     boss = makeBouncer(GW / 2, GH / 2 - 15, bt.r, Math.min(bt.speed + L * 0.025, 0.6), bt.kind);
-    Object.assign(boss, { baseR: bt.r, name: bt.name, cool: 200, look: 0, blink: 0 });
+    Object.assign(boss, { baseR: bt.r, cool: 200, look: 0, blink: 0 });
 
     // Mix van minions
     const pool = Object.keys(MINIONS).filter((k) => MINIONS[k].from <= L);
@@ -1056,11 +1055,11 @@
     for (let n = 0; n < nk; n++) {
       sparks.push(makeSpark(Math.floor(((n + 1) * GW) / (nk + 1)), 0, n % 2 ? [1, 0] : [-1, 0]));
     }
-    const intro = [`Baas: ${bt.name}`];
-    if (fresh.length) intro.push(`Nieuw: ${fresh.map((k) => MINIONS[k].name).join(', ')}`);
-    if (L === 2) intro.push('Nieuw: Vonken op de rand');
-    if (L === 1) intro.push('Tip: sluit orbs in voor ❄️ Freeze, ⚡ Speed en 🛡️ Shield!');
-    S.banner = { title: `LEVEL ${L}`, sub: intro.join('  ·  '), life: 1 };
+    const intro = [NeonI18n.t('pn.intro.boss', { name: NeonI18n.t('pn.boss.' + bt.kind) })];
+    if (fresh.length) intro.push(NeonI18n.t('pn.intro.new', { names: fresh.map((k) => NeonI18n.t('pn.minion.' + k)).join(', ') }));
+    if (L === 2) intro.push(NeonI18n.t('pn.intro.sparks'));
+    if (L === 1) intro.push(NeonI18n.t('pn.intro.tip'));
+    S.banner = { title: NeonI18n.t('pn.banner.level', { n: L }), sub: intro.join('  ·  '), life: 1 };
     particles = []; floaters = []; pctVisuals = [];
     S.maskAlpha = 1; S.percent = 0; S.clearShown = false;
     rebuildOverlay();
@@ -1111,12 +1110,15 @@
     const bonus = over * 500 + S.lives * 1000 + timeBonus;
     S.score += bonus;
     let extra = '';
-    if (S.level % 2 === 0) { S.lives++; extra = ' · +1 leven!'; }
+    if (S.level % 2 === 0) { S.lives++; extra = NeonI18n.t('pn.extraLife'); }
     saveHi();
     sfx.win();
     for (let i = 0; i < 6; i++) burst(Math.random() * W, Math.random() * H, i % 2 ? '#00f0ff' : '#ff3df2', 40, 4);
     document.getElementById('clear-stats').innerHTML =
-      `Onthuld: <b>${(S.percent * 100).toFixed(1)}%</b> · Tijd over: <b>${Math.ceil(S.timeLeft)}s (+${timeBonus.toLocaleString('nl-NL')})</b> · Bonus: <b>${bonus.toLocaleString('nl-NL')}</b>${extra}`;
+      NeonI18n.t('pn.clearStats', {
+        pct: (S.percent * 100).toFixed(1), secs: Math.ceil(S.timeLeft),
+        timeBonus: timeBonus.toLocaleString(NeonI18n.locale()), bonus: bonus.toLocaleString(NeonI18n.locale()), extra,
+      });
     document.getElementById('clear-credit').innerHTML = creditHTML(true);
     saveToGallery();
     updateHUD();
@@ -1140,17 +1142,17 @@
       const g = c.getContext('2d');
       g.drawImage(S.img, S.cover.x * (280 / W), S.cover.y * (210 / H), S.cover.w * (280 / W), S.cover.h * (210 / H));
       const thumb = c.toDataURL('image/jpeg', 0.8);
-      const title = (S.credit && (S.credit.title || S.credit.author)) || `Wallpaper Level ${S.level}`;
+      const title = (S.credit && (S.credit.title || S.credit.author)) || NeonI18n.t('pn.credit.wallpaperLevel', { n: S.level });
       if (!gal.some((item) => item.title === title && item.author === (S.credit && S.credit.author))) {
         gal.unshift({
           id: Date.now(),
           thumb,
           title,
-          author: (S.credit && S.credit.author) || 'Onbekend',
-          source: (S.credit && S.credit.source) || 'Wallpaper',
+          author: (S.credit && S.credit.author) || NeonI18n.t('pn.credit.unknown'),
+          source: (S.credit && S.credit.source) || NeonI18n.t('pn.credit.wallpaper'),
           level: S.level,
           pct: (S.percent * 100).toFixed(1),
-          date: new Date().toLocaleDateString('nl-NL')
+          date: new Date().toLocaleDateString(NeonI18n.locale())
         });
         if (gal.length > 30) gal.pop();
         localStorage.setItem('neonpanic.gallery', JSON.stringify(gal));
@@ -1167,7 +1169,7 @@
     let gal = [];
     try { gal = JSON.parse(localStorage.getItem('neonpanic.gallery') || '[]'); } catch (e) {}
     if (!gal.length) {
-      gridEl.innerHTML = '<p class="empty-msg">Nog geen foto\'s onthuld. Speel levels uit om wallpapers te verzamelen!</p>';
+      gridEl.innerHTML = `<p class="empty-msg">${NeonI18n.t('pn.gallery.empty')}</p>`;
       return;
     }
     gridEl.innerHTML = gal.map((item) => `
@@ -1187,7 +1189,7 @@
         const meta = card.dataset.meta;
         const win = window.open('');
         if (win) {
-          win.document.write(`<title>${esc(title)}</title><body style="margin:0;background:#05040f;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;color:#fff;font-family:sans-serif;"><img src="${thumb}" style="max-width:90%;max-height:80vh;border-radius:10px;box-shadow:0 0 35px rgba(0,240,255,0.4);" /><p style="margin-top:14px;color:#8b86c9;font-size:14px;">${esc(title)} — ${esc(meta)}</p><a href="${thumb}" download="wallpaper.jpg" style="color:#00f0ff;text-decoration:none;border:1px solid #00f0ff;padding:6px 14px;border-radius:6px;">Downloaden</a></body>`);
+          win.document.write(`<title>${esc(title)}</title><body style="margin:0;background:#05040f;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;color:#fff;font-family:sans-serif;"><img src="${thumb}" style="max-width:90%;max-height:80vh;border-radius:10px;box-shadow:0 0 35px rgba(0,240,255,0.4);" /><p style="margin-top:14px;color:#8b86c9;font-size:14px;">${esc(title)} — ${esc(meta)}</p><a href="${thumb}" download="wallpaper.jpg" style="color:#00f0ff;text-decoration:none;border:1px solid #00f0ff;padding:6px 14px;border-radius:6px;">${NeonI18n.t('pn.download')}</a></body>`);
         }
       });
     });
@@ -1219,7 +1221,7 @@
     S.state = 'gameover';
     saveHi();
     document.getElementById('go-stats').innerHTML =
-      `Score: <b>${S.score.toLocaleString('nl-NL')}</b> · Level ${S.level}<br>Hi-score: <b>${S.hiscore.toLocaleString('nl-NL')}</b>`;
+      NeonI18n.t('go.stats', { score: S.score.toLocaleString(NeonI18n.locale()), level: S.level, hi: S.hiscore.toLocaleString(NeonI18n.locale()) });
     setTimeout(() => { if (S.state === 'gameover') showPanel('gameover'); }, 1200);
   }
 
@@ -1317,13 +1319,23 @@
   const localStatus = document.getElementById('local-status');
   const localPicker = document.getElementById('local-picker');
 
+  // Status van de lokale picker wordt bewaard zodat hij bij taalwissel opnieuw vertaald wordt
+  let localStatusState = null; // null = standaardhint, 'none' of aantal bestanden
+  function renderLocalStatus() {
+    if (!localStatus) return;
+    if (localStatusState === null) localStatus.textContent = NeonI18n.t('pn.src.localHint');
+    else if (localStatusState === 'none') localStatus.textContent = NeonI18n.t('pn.local.none');
+    else localStatus.textContent = NeonI18n.t(localStatusState === 1 ? 'pn.local.one' : 'pn.local.many', { n: localStatusState });
+  }
+
   function handleFilesSelected(files) {
     const list = Array.from(files).filter((f) =>
       f.type.startsWith('image/') || /\.(jpe?g|png|webp|avif|bmp|gif)$/i.test(f.name)
     );
     if (!list.length) {
       if (localStatus) {
-        localStatus.textContent = '⚠️ Geen afbeeldingen gevonden in deze selectie.';
+        localStatusState = 'none';
+        renderLocalStatus();
         localStatus.classList.remove('ready');
       }
       return;
@@ -1331,7 +1343,8 @@
     localFiles = shuffle(list);
     localIndex = 0;
     if (localStatus) {
-      localStatus.textContent = `✓ ${localFiles.length} wallpaper${localFiles.length === 1 ? '' : 's'} geladen!`;
+      localStatusState = localFiles.length;
+      renderLocalStatus();
       localStatus.classList.add('ready');
     }
     if (radioLocal) radioLocal.checked = true;
@@ -1393,7 +1406,7 @@
         if (S.timeLeft <= 10 && !S.emergencySpawned) {
           S.emergencySpawned = true;
           sparks.push(makeSpark(0, 0, [1, 0]));
-          floater(W / 2, H / 2 - 20, '⚠️ EMERGENCY! ⚠️', '#ff2050');
+          floater(W / 2, H / 2 - 20, NeonI18n.t('pn.emergency'), '#ff2050');
         }
       } else {
         S.emergency = false;
@@ -1402,7 +1415,7 @@
       // Time Over: speler verliest een leven door tijdgebrek
       if (S.timeLeft <= 0) {
         sfx.timeup();
-        floater(W / 2, H / 2, '💀 TIME UP! 💀', '#ff2050');
+        floater(W / 2, H / 2, NeonI18n.t('pn.timeUp'), '#ff2050');
         S.shake = 22; S.flash = 1;
         killPlayer();
         if (S.lives > 0) {
@@ -1955,7 +1968,7 @@
         ctx.fillStyle = '#ff2050';
         ctx.shadowColor = '#ff2050';
         ctx.shadowBlur = 14;
-        ctx.fillText('⚠️ STATE OF EMERGENCY · HURRY UP! ⚠️', W / 2, 24);
+        ctx.fillText(NeonI18n.t('pn.hudEmergency'), W / 2, 24);
         ctx.restore();
       }
     }
@@ -1969,7 +1982,7 @@
       ctx.strokeRect(3, 3, W - 6, H - 6);
       ctx.font = '800 12px Orbitron, sans-serif';
       ctx.fillStyle = '#6beaff'; ctx.textAlign = 'right';
-      ctx.fillText(`❄️ FROZEN: ${(S.freezeTimer / 60).toFixed(1)}s`, W - 14, 24);
+      ctx.fillText(NeonI18n.t('pn.frozen', { s: (S.freezeTimer / 60).toFixed(1) }), W - 14, 24);
       ctx.restore();
     }
 
@@ -1979,7 +1992,7 @@
       ctx.font = '800 12px Orbitron, sans-serif';
       ctx.fillStyle = '#ffe94d'; ctx.shadowColor = '#ffe94d'; ctx.shadowBlur = 10;
       ctx.textAlign = 'left';
-      ctx.fillText(`⚡ SPEED: ${(S.speedTimer / 60).toFixed(1)}s`, 14, 24);
+      ctx.fillText(NeonI18n.t('pn.speedHud', { s: (S.speedTimer / 60).toFixed(1) }), 14, 24);
       ctx.restore();
     }
     ctx.restore();
@@ -2017,6 +2030,7 @@
   toggleCRT(S.crt);
   updateGalleryCount();
   updateHUD();
+  NeonI18n.onChange(() => { renderLocalStatus(); renderGallery(); updateHUD(); });
   showPanel('menu');
   requestAnimationFrame(frame);
 })();
