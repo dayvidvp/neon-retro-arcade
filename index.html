@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Neon Retro Arcade — Childhood Classics Remastered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Master CRT Scanline Overlay -->
+  <div id="crt-overlay" class="crt-lines"></div>
+
+  <!-- ARCADE MACHINE SHELL -->
+  <div id="arcade-shell">
+
+    <!-- ==================== ARCADE LOBBY (CABINET SELECTOR) ==================== -->
+    <div id="arcade-lobby">
+      <header id="arcade-header">
+        <div class="marquee-title">
+          <span class="neon-badge">RETRO 1980s/1990s</span>
+          <h1>⚡ NEON <span>ARCADE</span> ⚡</h1>
+          <p class="marquee-sub">CHILDHOOD CLASSICS · REMASTERED IN NEON</p>
+        </div>
+
+        <div class="arcade-status-bar">
+          <div class="status-pill" id="arcade-btn-coin" title="Gooi een muntje in de automaat!">
+            <span class="coin-icon">🪙</span> INSERT COIN: <b id="arcade-credits-val">99</b> <span class="freeplay">FREE PLAY</span>
+          </div>
+          <div class="status-pill-group">
+            <button id="arcade-btn-crt" class="btn-icon active" title="CRT Scanlines filter aan/uit (toets C)">📺 CRT</button>
+            <button id="arcade-btn-audio" class="btn-icon" title="Geluid dempen (toets M)">🔊 GELUID</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- CABINET SELECTION GRID -->
+      <main id="cabinet-hall">
+        <!-- CABINET 1: NEON PANIC -->
+        <div class="cabinet-card active-cabinet" id="cab-panic">
+          <div class="cabinet-badge live">★ NU SPEELBAAR</div>
+          <div class="cabinet-screen">
+            <div class="screen-art panic-art">
+              <div class="art-icon">✂️ 🖼️</div>
+              <div class="art-pulse"></div>
+            </div>
+            <div class="cabinet-screen-glass"></div>
+          </div>
+          <div class="cabinet-info">
+            <div class="cabinet-header-row">
+              <h3>NEON PANIC</h3>
+              <span class="cabinet-year">1990</span>
+            </div>
+            <div class="cabinet-genre">Qix / Gals Panic Style · Territory Capture</div>
+            <p class="cabinet-desc">
+              Snijd het speelveld af, onthul adembenemende wallpapers en ontwijk de Spider Queen, The Eye en Kraken!
+            </p>
+            <div class="cabinet-features">
+              <span>5 Bazen</span> · <span>5 Power-ups</span> · <span>Eigen Wallpapers</span> · <span>Galerij</span>
+            </div>
+            <div class="cabinet-stats">
+              <span>Hi-Score: <b id="arcade-hi-panic">0</b></span>
+              <span>Galerij: <b id="arcade-gal-panic">0</b> foto's</span>
+            </div>
+            <button id="btn-play-panic" class="btn btn-arcade-play">
+              <span class="btn-glimmer"></span>▶ INSERT COIN & PLAY
+            </button>
+          </div>
+        </div>
+
+        <!-- CABINET 2: NEON BREAKOUT DX -->
+        <div class="cabinet-card active-cabinet" id="cab-breakout">
+          <div class="cabinet-badge new">★ NIEUW! SPEELBAAR</div>
+          <div class="cabinet-screen">
+            <div class="screen-art breakout-art">
+              <div class="art-icon">🧱 🏓</div>
+              <div class="art-pulse"></div>
+            </div>
+            <div class="cabinet-screen-glass"></div>
+          </div>
+          <div class="cabinet-info">
+            <div class="cabinet-header-row">
+              <h3>NEON BREAKOUT DX</h3>
+              <span class="cabinet-year">1986</span>
+            </div>
+            <div class="cabinet-genre">Arkanoid / Breakout Style · Brick Breaker</div>
+            <p class="cabinet-desc">
+              Verpulver neon-stenen met je paddle! Vang dual plasma lasers, multi-ball splitters, vloerschilden en explosieve bommen!
+            </p>
+            <div class="cabinet-features">
+              <span>Lasers</span> · <span>Multi-Ball</span> · <span>Muzikale Combo's</span> · <span>Vloerschild</span>
+            </div>
+            <div class="cabinet-stats">
+              <span>Hi-Score: <b id="arcade-hi-breakout">0</b></span>
+              <span>Levels: <b>Oneindig</b></span>
+            </div>
+            <button id="btn-play-breakout" class="btn btn-arcade-play">
+              <span class="btn-glimmer"></span>▶ INSERT COIN & PLAY
+            </button>
+          </div>
+        </div>
+
+        <!-- CABINET 3: NEON PHOENIX DX -->
+        <div class="cabinet-card active-cabinet" id="cab-phoenix">
+          <div class="cabinet-badge new">★ NIEUW! SPEELBAAR</div>
+          <div class="cabinet-screen">
+            <div class="screen-art phoenix-art">
+              <div class="art-icon">🦅 🛸</div>
+              <div class="art-pulse"></div>
+            </div>
+            <div class="cabinet-screen-glass"></div>
+          </div>
+          <div class="cabinet-info">
+            <div class="cabinet-header-row">
+              <h3>NEON PHOENIX DX</h3>
+              <span class="cabinet-year">1980</span>
+            </div>
+            <div class="cabinet-genre">Phoenix Style · Space Bird Shmup & Mothership Boss</div>
+            <p class="cabinet-desc">
+              Klassieke legende! Vernietig zwermen duikende ruimte-vogels, vuurvogels met afschietbare vleugels en boor door de draaiende schilden van het gigantische Moederschip om de Alien Commander te vellen!
+            </p>
+            <div class="cabinet-features">
+              <span>Vuurvogels</span> · <span>Forcefield Schild</span> · <span>Moederschip Boss</span>
+            </div>
+            <div class="cabinet-stats">
+              <span>Hi-Score: <b id="arcade-hi-phoenix">0</b></span>
+              <span>Levels: <b>Oneindig</b></span>
+            </div>
+            <button id="btn-play-phoenix" class="btn btn-arcade-play">
+              <span class="btn-glimmer"></span>▶ INSERT COIN & PLAY
+            </button>
+          </div>
+        </div>
+
+        <!-- CABINET 4: NEON PAC-MAZE -->
+        <div class="cabinet-card upcoming-cabinet">
+          <div class="cabinet-badge wait">⏳ BINNENKORT</div>
+          <div class="cabinet-screen">
+            <div class="screen-art pac-art">
+              <div class="art-icon">🟡 👻</div>
+            </div>
+            <div class="cabinet-screen-glass"></div>
+          </div>
+          <div class="cabinet-info">
+            <div class="cabinet-header-row">
+              <h3>NEON PAC-MAZE</h3>
+              <span class="cabinet-year">1980</span>
+            </div>
+            <div class="cabinet-genre">Pac-Man Style · Maze Runner</div>
+            <p class="cabinet-desc">
+              Doorkruis het cyber-doolhof, verslind gloeiende neon pellets en draai de rollen om met Power Pellets en Glitch Mode!
+            </p>
+            <div class="cabinet-features">
+              <span>Neon Doolhof</span> · <span>Spoken AI</span> · <span>Frenzy Mode</span>
+            </div>
+            <button class="btn btn-arcade-play ghost" disabled>
+              ⏳ BINNENKORT BESCHIKBAAR
+            </button>
+          </div>
+        </div>
+
+        <!-- CABINET 5: NEON ASTEROIDS 360 -->
+        <div class="cabinet-card upcoming-cabinet">
+          <div class="cabinet-badge wait">⏳ BINNENKORT</div>
+          <div class="cabinet-screen">
+            <div class="screen-art asteroids-art">
+              <div class="art-icon">☄️ 🛸</div>
+            </div>
+            <div class="cabinet-screen-glass"></div>
+          </div>
+          <div class="cabinet-info">
+            <div class="cabinet-header-row">
+              <h3>NEON ASTEROIDS 360</h3>
+              <span class="cabinet-year">1979</span>
+            </div>
+            <div class="cabinet-genre">Asteroids Style · Vector Physics</div>
+            <p class="cabinet-desc">
+              Vlieg met 360° traagheid door een veld van splitsende neon-meteorieten, jaag op vliegende schotels en waag een hyperspace sprong!
+            </p>
+            <div class="cabinet-features">
+              <span>Vector Fysica</span> · <span>Hyperspace</span> · <span>Schotel Duels</span>
+            </div>
+            <button class="btn btn-arcade-play ghost" disabled>
+              ⏳ BINNENKORT BESCHIKBAAR
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer id="arcade-footer">
+        <p>🕹️ Retro Arcade Platform · Gebruik <kbd>C</kbd> voor CRT scanlines · <kbd>M</kbd> voor geluid</p>
+      </footer>
+    </div>
+
+
+    <!-- ==================== GAME 1: NEON PANIC CONTAINER ==================== -->
+    <div id="neon-panic-container" class="game-instance hidden">
+      <header id="hud">
+        <button class="btn-icon btn-to-arcade" title="Terug naar Arcade Cabinet Selectie">🕹️ ARCADE</button>
+        <div class="stat"><span class="label">SCORE</span><span id="score">0</span></div>
+        <div class="stat" id="stat-mult"><span class="label">MULTI</span><span id="mult">x1</span></div>
+        <div class="stat"><span class="label">LEVEL</span><span id="level">1</span></div>
+        <div class="stat" id="stat-time"><span class="label">TIJD</span><span id="time">60</span></div>
+        <div class="progress">
+          <div class="label">ONTHULD <span id="pct">0%</span> / <span id="target">75%</span></div>
+          <div class="bar"><div id="bar-fill"></div><div class="bar-target"></div></div>
+        </div>
+        <div class="stat"><span class="label">LEVENS</span><span id="lives"></span></div>
+        <div class="stat"><span class="label">HI-SCORE</span><span id="hiscore">0</span></div>
+        <div class="hud-toggles">
+          <button id="btn-toggle-crt" class="btn-icon" title="CRT Scanlines aan/uit (C)">📺 CRT</button>
+          <button id="btn-open-gallery" class="btn-icon" title="Galerij bekijken">🖼️</button>
+        </div>
+      </header>
+
+      <div id="stage">
+        <canvas id="game"></canvas>
+        <div id="credit"></div>
+
+        <!-- MENU -->
+        <div class="panel" id="menu">
+          <h1>NEON<span>PANIC</span></h1>
+          <p class="tag">Claim het veld. Onthul de foto. Pas op voor de monsters & bazen!</p>
+
+          <div class="field">
+            <div class="field-label">Fotobron & Thema</div>
+
+            <label class="radio"><input type="radio" name="src" value="local" id="radio-local" />
+              <span>📁 <b>Mijn Wallpaper-map</b> (lokaal)</span></label>
+            <div class="local-picker" id="local-picker">
+              <input type="file" id="local-dir-input" webkitdirectory directory multiple accept="image/*" class="hidden" />
+              <input type="file" id="local-files-input" multiple accept="image/*" class="hidden" />
+              <div class="local-btn-row">
+                <button type="button" id="btn-pick-dir" class="btn-sub">📁 Kies map…</button>
+                <button type="button" id="btn-pick-files" class="btn-sub">🖼️ Kies foto's…</button>
+              </div>
+              <div id="local-status" class="local-status">Sleep je wallpaper-map hierheen of klik op 'Kies map'</div>
+            </div>
+
+            <label class="radio"><input type="radio" name="src" value="openverse" id="radio-openverse" />
+              <span>🔍 Op thema — Creative Commons via <b>Openverse</b></span></label>
+
+            <div class="theme-picker">
+              <select id="theme-select">
+                <option value="nature" selected>🌿 Natuur & Landschap</option>
+                <option value="beach">🏖️ Tropisch Strand & Zee</option>
+                <option value="space">🌌 Heelal & Ruimte (Galaxy)</option>
+                <option value="cyberpunk">🌆 Cyberpunk & Neon City</option>
+                <option value="mountains">🏔️ Hoge Bergen & Alpen</option>
+                <option value="supercars">🏎️ Sportwagens & Supercars</option>
+                <option value="wildlife">🐆 Dieren in het Wild</option>
+                <option value="japan">🏯 Japan & Sakura</option>
+                <option value="underwater">🌊 Onderwater & Koraal</option>
+                <option value="synthwave">🎨 Synthwave & Retro Art</option>
+                <option value="custom">✏️ Zelf een zoekterm intypen...</option>
+              </select>
+              <input id="theme" class="hidden" type="text" placeholder="Typ een Engels zoekwoord (bv. cats, sunset)..." value="" />
+            </div>
+
+            <label class="radio"><input type="radio" name="src" value="picsum" checked id="radio-picsum" />
+              <span>🎲 Willekeurig — Unsplash via <b>Lorem Picsum</b></span></label>
+          </div>
+
+          <!-- Extra Customization: Skin & Filter -->
+          <div class="custom-row">
+            <div class="field-item">
+              <span class="field-label">Neon Skin</span>
+              <select id="skin-select">
+                <option value="cyan" selected>🔷 Cyan Neon</option>
+                <option value="solar">🔶 Solar Flare</option>
+                <option value="vapor">💖 Vaporwave Pink</option>
+                <option value="matrix">❇️ Matrix Green</option>
+              </select>
+            </div>
+            <div class="field-item">
+              <span class="field-label">Arcade Filter</span>
+              <label class="checkbox-label">
+                <input type="checkbox" id="chk-crt" />
+                <span>📺 CRT Scanlines</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="menu-btn-row">
+            <button id="btn-start" class="btn">START</button>
+            <button id="btn-gallery-menu" class="btn ghost">🖼️ GALERIJ (<span id="gal-count">0</span>)</button>
+            <button type="button" class="btn ghost btn-to-arcade">🕹️ ARCADE</button>
+          </div>
+
+          <div class="controls">
+            <div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> / <kbd>WASD</kbd> bewegen langs de rand</div>
+            <div><kbd>SPATIE</kbd> ingedrukt houden = loskomen van de lijn en tekenen</div>
+            <div>Spatie <b>loslaten</b> = terugschieten naar veilig terrein</div>
+            <div style="color: #ffb02e; font-size: 11px;">⚡ Power-ups in het veld: ❄️ Freeze · ⚡ Speed · 🛡️ Shield · ⏳ +15s · 💣 Bomb</div>
+            <div style="color: #7dff6b; font-size: 11px;">🎯 Near Miss: scheer rakelings langs vijanden voor dikke bonuspunten!</div>
+            <div><kbd>P</kbd> pauze &nbsp; <kbd>M</kbd> geluid &nbsp; <kbd>C</kbd> CRT filter</div>
+          </div>
+        </div>
+
+        <!-- GALLERY PANEL -->
+        <div class="panel hidden" id="gallery">
+          <h2>ONTGRENDELDE GALERIJ</h2>
+          <p class="tag">Wallpapers die je hebt vrijgespeeld</p>
+          <div id="gallery-grid" class="gallery-grid">
+            <p class="empty-msg">Nog geen foto's onthuld. Speel levels uit om wallpapers te verzamelen!</p>
+          </div>
+          <button id="btn-close-gallery" class="btn ghost">TERUG</button>
+        </div>
+
+        <!-- LOADING -->
+        <div class="panel small hidden" id="loading">
+          <div class="spinner"></div>
+          <p>Foto laden…</p>
+        </div>
+
+        <!-- PAUSE -->
+        <div class="panel small hidden" id="pause">
+          <h2>PAUZE</h2>
+          <p>Druk op <kbd>P</kbd> om verder te spelen</p>
+          <button type="button" class="btn ghost btn-to-arcade" style="margin-top: 15px;">🕹️ TERUG NAAR ARCADE</button>
+        </div>
+
+        <!-- LEVEL CLEAR -->
+        <div class="panel small bottom hidden" id="clear">
+          <h2>LEVEL CLEAR!</h2>
+          <p id="clear-stats"></p>
+          <p id="clear-credit" class="credit-full"></p>
+          <div class="menu-btn-row">
+            <button id="btn-next" class="btn">VOLGENDE LEVEL ⏎</button>
+            <button id="btn-save-wp" class="btn ghost">💾 BEWAAR</button>
+          </div>
+        </div>
+
+        <!-- GAME OVER -->
+        <div class="panel hidden" id="gameover">
+          <h2 class="red">GAME OVER</h2>
+          <p id="go-stats"></p>
+          <button id="btn-restart" class="btn">OPNIEUW ⏎</button>
+          <button id="btn-menu" class="btn ghost">MENU</button>
+          <button type="button" class="btn ghost btn-to-arcade">🕹️ ARCADE</button>
+        </div>
+      </div>
+
+      <div id="touch">
+        <div class="dpad">
+          <button data-k="T_UP" class="up">▲</button>
+          <button data-k="T_LEFT" class="left">◀</button>
+          <button data-k="T_RIGHT" class="right">▶</button>
+          <button data-k="T_DOWN" class="down">▼</button>
+        </div>
+        <button id="t-draw">HOUD<br />VAST</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== GAME 2: NEON BREAKOUT DX CONTAINER ==================== -->
+    <div id="neon-breakout-container" class="game-instance hidden">
+      <header id="breakout-hud" class="hud-bar">
+        <button class="btn-icon btn-to-arcade" title="Terug naar Arcade Cabinet Selectie">🕹️ ARCADE</button>
+        <div class="stat"><span class="label">SCORE</span><span id="breakout-score">0</span></div>
+        <div class="stat" id="stat-breakout-combo"><span class="label">COMBO</span><span id="breakout-combo">x1</span></div>
+        <div class="stat"><span class="label">LEVEL</span><span id="breakout-level">1</span></div>
+        <div class="stat"><span class="label">LEVENS</span><span id="breakout-lives">❤️❤️❤️</span></div>
+        <div class="stat"><span class="label">HI-SCORE</span><span id="breakout-hiscore">0</span></div>
+      </header>
+
+      <div id="breakout-stage" class="game-stage">
+        <canvas id="breakout-canvas"></canvas>
+
+        <!-- BREAKOUT MENU -->
+        <div class="panel" id="breakout-menu-panel">
+          <h1>NEON<span>BREAKOUT</span> DX</h1>
+          <p class="tag">Verpulver stenen, vang lasers & multi-balls en ontketen neon combo's!</p>
+          <button id="btn-breakout-start" class="btn">START SPEL</button>
+          <button type="button" class="btn ghost btn-to-arcade">🕹️ NAAR ARCADE</button>
+
+          <div class="controls" style="margin-top: 24px;">
+            <div><kbd>MUIS</kbd> of <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> = paddle bewegen</div>
+            <div><kbd>SPATIE</kbd> of <kbd>LINKERKLIK</kbd> = bal lanceren / lasers afvuren</div>
+            <div style="color: #ff3d71; font-size: 11px;">⚡ Power-ups: ⚡ Lasers · 🔮 Multi-Ball · 📏 Wide · 🛡️ Schild · 💣 Bom</div>
+          </div>
+        </div>
+
+        <!-- BREAKOUT PAUSE -->
+        <div class="panel small hidden" id="breakout-pause-panel">
+          <h2>PAUZE</h2>
+          <p>Druk op <kbd>P</kbd> om verder te spelen</p>
+          <button id="btn-breakout-resume" class="btn">HERVAT</button>
+          <button type="button" class="btn ghost btn-to-arcade">🕹️ NAAR ARCADE</button>
+        </div>
+
+        <!-- BREAKOUT LEVEL CLEAR -->
+        <div class="panel small bottom hidden" id="breakout-clear-panel">
+          <h2>LEVEL CLEAR!</h2>
+          <p id="breakout-clear-stats"></p>
+          <button id="btn-breakout-next" class="btn">VOLGENDE LEVEL ⏎</button>
+        </div>
+
+        <!-- BREAKOUT GAME OVER -->
+        <div class="panel hidden" id="breakout-gameover-panel">
+          <h2 class="red">GAME OVER</h2>
+          <p id="breakout-go-stats"></p>
+          <button id="btn-breakout-restart" class="btn">OPNIEUW ⏎</button>
+          <button type="button" class="btn ghost btn-to-arcade">🕹️ NAAR ARCADE</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== GAME 3: NEON PHOENIX DX CONTAINER ==================== -->
+    <div id="neon-phoenix-container" class="game-instance hidden">
+      <header id="phoenix-hud" class="hud-bar">
+        <button class="btn-icon btn-to-arcade" title="Terug naar Arcade Cabinet Selectie">🕹️ ARCADE</button>
+        <div class="stat"><span class="label">SCORE</span><span id="phoenix-score">0</span></div>
+        <div class="stat"><span class="label">SCHILD</span><span id="phoenix-shield" style="color: #3dff6b;">GEREED</span></div>
+        <div class="stat"><span class="label">WAVE</span><span id="phoenix-wave">L1 · W1</span></div>
+        <div class="stat"><span class="label">LEVENS</span><span id="phoenix-lives">🚀🚀🚀</span></div>
+        <div class="stat"><span class="label">HI-SCORE</span><span id="phoenix-hiscore">0</span></div>
+      </header>
+
+      <div id="phoenix-stage" class="game-stage">
+        <canvas id="phoenix-canvas"></canvas>
+
+        <!-- PHOENIX MENU -->
+        <div class="panel" id="phoenix-menu-panel">
+          <h1>NEON<span>PHOENIX</span> DX</h1>
+          <p class="tag">Versla de ruimte-vogels, vuurvogels en vernietig het legendarische Moederschip!</p>
+          <button id="btn-phoenix-start" class="btn">START MISSIE</button>
+          <button type="button" class="btn ghost btn-to-arcade">🕹️ NAAR ARCADE</button>
+
+          <div class="controls" style="margin-top: 24px;">
+            <div><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> of <kbd>MUIS</kbd> = schip bewegen</div>
+            <div><kbd>SPATIE</kbd> of <kbd>LINKERKLIK</kbd> = snelle dubbele lasers afvuren</div>
+            <div><kbd>SHIFT</kbd> of <kbd>S</kbd> = <b>FORCEFIELD ENERGIESCHILD</b> (2s onkwetsbaarheid!)</div>
+            <div style="color: #ffe94d; font-size: 11px;">💡 Tip bij de Boss: Schiet door het draaiende schild en het pantser om de Alien Commander in de cockpit te raken!</div>
+          </div>
+        </div>
+
+        <!-- PHOENIX PAUSE -->
+        <div class="panel small hidden" id="phoenix-pause-panel">
+          <h2>PAUZE</h2>
+          <p>Druk op <kbd>P</kbd> om verder te spelen</p>
+          <button id="btn-phoenix-resume" class="btn">HERVAT</button>
+          <button type="button" class="btn ghost btn-to-arcade">🕹️ NAAR ARCADE</button>
+        </div>
+
+        <!-- PHOENIX LEVEL CLEAR -->
+        <div class="panel small bottom hidden" id="phoenix-clear-panel">
+          <h2>MOTHERSHIP DESTROYED!</h2>
+          <p id="phoenix-clear-stats"></p>
+          <button id="btn-phoenix-next" class="btn">VOLGENDE WAVE ⏎</button>
+        </div>
+
+        <!-- PHOENIX GAME OVER -->
+        <div class="panel hidden" id="phoenix-gameover-panel">
+          <h2 class="red">GAME OVER</h2>
+          <p id="phoenix-go-stats"></p>
+          <button id="btn-phoenix-restart" class="btn">OPNIEUW ⏎</button>
+          <button type="button" class="btn ghost btn-to-arcade">🕹️ NAAR ARCADE</button>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /#arcade-shell -->
+
+  <!-- SCRIPTS -->
+  <script src="arcade.js"></script>
+  <script src="panic.js"></script>
+  <script src="breakout.js"></script>
+  <script src="phoenix.js"></script>
+</body>
+</html>
