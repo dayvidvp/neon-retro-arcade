@@ -133,8 +133,15 @@ window.NeonArcade = (() => {
     localStorage.setItem('neonpanic.muted', S.muted ? '1' : '0');
     const btnList = document.querySelectorAll('#btn-toggle-audio, #arcade-btn-audio');
     btnList.forEach((btn) => {
-      btn.textContent = S.muted ? '🔇 MUTE' : '🔊 GELUID';
+      btn.textContent = S.muted ? NeonI18n.t('audio.muted') : NeonI18n.t('audio.on');
       btn.classList.toggle('muted', S.muted);
+    });
+  }
+
+  function updateAudioLabel() {
+    const btnList = document.querySelectorAll('#btn-toggle-audio, #arcade-btn-audio');
+    btnList.forEach((btn) => {
+      btn.textContent = S.muted ? NeonI18n.t('audio.muted') : NeonI18n.t('audio.on');
     });
   }
 
@@ -217,10 +224,10 @@ window.NeonArcade = (() => {
     const elBreakoutHi = document.getElementById('arcade-hi-breakout');
     const elPhoenixHi = document.getElementById('arcade-hi-phoenix');
 
-    if (elPanicHi) elPanicHi.textContent = (+panicHi).toLocaleString('nl-NL');
+    if (elPanicHi) elPanicHi.textContent = (+panicHi).toLocaleString(NeonI18n.locale());
     if (elPanicGal) elPanicGal.textContent = panicGal;
-    if (elBreakoutHi) elBreakoutHi.textContent = (+breakoutHi).toLocaleString('nl-NL');
-    if (elPhoenixHi) elPhoenixHi.textContent = (+phoenixHi).toLocaleString('nl-NL');
+    if (elBreakoutHi) elBreakoutHi.textContent = (+breakoutHi).toLocaleString(NeonI18n.locale());
+    if (elPhoenixHi) elPhoenixHi.textContent = (+phoenixHi).toLocaleString(NeonI18n.locale());
   }
 
   // Initialisatie bij laden
@@ -265,6 +272,8 @@ window.NeonArcade = (() => {
 
     toggleCRT(S.crt);
     updateLobbyStats();
+    updateAudioLabel();
+    NeonI18n.onChange(() => { updateLobbyStats(); updateAudioLabel(); });
   }
 
   // Wacht tot DOM klaar is

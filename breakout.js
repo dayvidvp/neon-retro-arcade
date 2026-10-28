@@ -161,13 +161,13 @@ window.NeonBreakout = (() => {
   };
 
   const POWERUP_DEFS = [
-    { type: 'laser', label: '⚡ LASER', color: '#ff3d71', icon: '⚡' },
-    { type: 'multi', label: '🔮 MULTI', color: '#00f0ff', icon: '🔮' },
-    { type: 'wide',  label: '📏 WIDE',  color: '#3dff6b', icon: '📏' },
-    { type: 'shield',label: '🛡️ SHIELD',color: '#ffe94d', icon: '🛡️' },
-    { type: 'bomb',  label: '💣 BOMB',  color: '#ff8a00', icon: '💣' },
-    { type: 'slow',  label: '🐌 SLOW',  color: '#b94dff', icon: '🐌' },
-    { type: 'life',  label: '❤️ +1 LIFE',color: '#ff3df2', icon: '❤️' },
+    { type: 'laser', color: '#ff3d71', icon: '⚡' },
+    { type: 'multi', color: '#00f0ff', icon: '🔮' },
+    { type: 'wide', color: '#3dff6b', icon: '📏' },
+    { type: 'shield', color: '#ffe94d', icon: '🛡️' },
+    { type: 'bomb', color: '#ff8a00', icon: '💣' },
+    { type: 'slow', color: '#b94dff', icon: '🐌' },
+    { type: 'life', color: '#ff3df2', icon: '❤️' },
   ];
 
   // Level layouts
@@ -265,7 +265,7 @@ window.NeonBreakout = (() => {
 
   function activatePowerUp(p) {
     sfx.powerup();
-    floater(p.x, p.y - 10, p.def.label, p.def.color);
+    floater(p.x, p.y - 10, NeonI18n.t('bo.pu.' + p.def.type), p.def.color);
     burst(p.x, p.y, p.def.color, 20, 4);
 
     switch (p.def.type) {
@@ -358,7 +358,7 @@ window.NeonBreakout = (() => {
     saveHi();
     updateHUD();
     document.getElementById('breakout-clear-stats').innerHTML =
-      `Level ${S.level} Gehaald!<br>Level Bonus: <b>+${bonus.toLocaleString('nl-NL')}</b>`;
+      NeonI18n.t('bo.clearStats', { level: S.level, bonus: bonus.toLocaleString(NeonI18n.locale()) });
     document.getElementById('breakout-clear-panel').classList.remove('hidden');
   }
 
@@ -382,7 +382,7 @@ window.NeonBreakout = (() => {
     S.state = 'gameover';
     saveHi();
     document.getElementById('breakout-go-stats').innerHTML =
-      `Score: <b>${S.score.toLocaleString('nl-NL')}</b> · Level ${S.level}<br>Hi-score: <b>${S.hiscore.toLocaleString('nl-NL')}</b>`;
+      NeonI18n.t('go.stats', { score: S.score.toLocaleString(NeonI18n.locale()), level: S.level, hi: S.hiscore.toLocaleString(NeonI18n.locale()) });
     document.getElementById('breakout-gameover-panel').classList.remove('hidden');
   }
 
@@ -438,9 +438,9 @@ window.NeonBreakout = (() => {
     const comboEl = document.getElementById('breakout-combo');
     const hiscoreEl = document.getElementById('breakout-hiscore');
 
-    if (scoreEl) scoreEl.textContent = S.score.toLocaleString('nl-NL');
+    if (scoreEl) scoreEl.textContent = S.score.toLocaleString(NeonI18n.locale());
     if (levelEl) levelEl.textContent = S.level;
-    if (hiscoreEl) hiscoreEl.textContent = S.hiscore.toLocaleString('nl-NL');
+    if (hiscoreEl) hiscoreEl.textContent = S.hiscore.toLocaleString(NeonI18n.locale());
     if (livesEl) livesEl.textContent = '❤️'.repeat(Math.max(0, S.lives));
     if (comboEl) {
       comboEl.textContent = S.combo > 1 ? `x${Math.min(5, 1 + Math.floor(S.combo / 4))} (${S.combo})` : 'x1';
@@ -556,7 +556,7 @@ window.NeonBreakout = (() => {
           b.y = CH - 20;
           sfx.paddle();
           burst(b.x, CH - 10, '#ffe94d', 25, 4);
-          floater(b.x, CH - 30, 'SHIELD SAVED!', '#ffe94d');
+          floater(b.x, CH - 30, NeonI18n.t('bo.shieldSaved'), '#ffe94d');
         } else {
           balls.splice(i, 1);
         }
@@ -737,6 +737,7 @@ window.NeonBreakout = (() => {
   function init() {
     canvas = document.getElementById('breakout-canvas');
     if (!canvas) return;
+    NeonI18n.onChange(updateHUD);
     ctx = canvas.getContext('2d');
     canvas.width = CW;
     canvas.height = CH;

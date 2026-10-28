@@ -8,8 +8,9 @@ Browser-arcadehal met eigen hertolkingen van klassieke arcadegames (geen ROM-emu
 - Enige externe resource: Google Fonts (Orbitron, Inter) in `index.html`.
 
 ## Bestanden
-- `index.html`: arcadehal (lobby met cabinet-selectie) en de markup van alle games; laadt de scripts in de volgorde `arcade.js`, `panic.js`, `breakout.js`, `phoenix.js`.
+- `index.html`: arcadehal (lobby met cabinet-selectie) en de markup van alle games; laadt de scripts in de volgorde `i18n.js`, `arcade.js`, `panic.js`, `breakout.js`, `phoenix.js`.
 - `style.css`: alle styling (neon/CRT-look).
+- `i18n.js`: `window.NeonI18n`, tweetalig (EN standaard, NL tweede taal); wordt als eerste geladen. Keuze in `localStorage` `neonarcade.lang`; EN/NL-knop (`.btn-lang`) in hal en game-HUD's.
 - `arcade.js`: `window.NeonArcade`, hub: lobby, cabinet-selectie, CRT-filter (toets C), mute (M), Escape terug naar lobby.
 - `panic.js`: Neon Panic (Qix/Gals Panic-achtig), `window.NeonPanic`.
 - `breakout.js`: Neon Breakout DX, `window.NeonBreakout`.
@@ -24,3 +25,10 @@ Geen build nodig: open `index.html` in een browser, of serveer de map statisch, 
 - Games zijn IIFE's die zich aan `window` hangen (`window.NeonX = (() => {...})()`); de hub roept ze aan.
 - Constanten bovenin (bv. `CW = 800, CH = 600`), canvas-gebaseerde gameloop met `requestAnimationFrame`.
 - Besturing: pijltjes/WASD, Space (schieten), P pauze; Phoenix: Shift/S/X voor het krachtveld.
+
+
+## Teksten & vertalingen (i18n)
+- Alle zichtbare tekst staat in de dictionaries `en` en `nl` in `i18n.js`; beide moeten dezelfde sleutels hebben (ontbrekende sleutel valt terug op `en`).
+- HTML: `data-i18n="sleutel"` (tekst), `data-i18n-html` (markup zoals `<kbd>`), `data-i18n-title`, `data-i18n-placeholder`, `data-i18n-content`. Zet de Engelse tekst ook in de HTML zelf als fallback.
+- JS/canvas: `NeonI18n.t('sleutel', { n: 5 })` (vervangt `{n}`); getallen met `toLocaleString(NeonI18n.locale())`. Tekst die éénmalig wordt opgebouwd (HUD, panelen) opnieuw renderen via `NeonI18n.onChange(fn)`.
+- Nieuwe tekst = sleutel in beide dictionaries + gebruik; geen hardgecodeerde UI-tekst in HTML/JS.

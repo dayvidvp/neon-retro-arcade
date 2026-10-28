@@ -263,7 +263,7 @@ window.NeonPhoenix = (() => {
     S.shieldActive = true;
     S.shieldTimer = 130; // ~2.2 seconden
     sfx.shield();
-    floater(player.x, player.y - 30, '⚡ FORCEFIELD!', '#00f0ff');
+    floater(player.x, player.y - 30, NeonI18n.t('ph.forcefield'), '#00f0ff');
     updateHUD();
   }
 
@@ -319,7 +319,7 @@ window.NeonPhoenix = (() => {
     S.state = 'gameover';
     saveHi();
     document.getElementById('phoenix-go-stats').innerHTML =
-      `Score: <b>${S.score.toLocaleString('nl-NL')}</b> · Level ${S.level}<br>Hi-score: <b>${S.hiscore.toLocaleString('nl-NL')}</b>`;
+      NeonI18n.t('go.stats', { score: S.score.toLocaleString(NeonI18n.locale()), level: S.level, hi: S.hiscore.toLocaleString(NeonI18n.locale()) });
     document.getElementById('phoenix-gameover-panel').classList.remove('hidden');
   }
 
@@ -339,7 +339,7 @@ window.NeonPhoenix = (() => {
     saveHi();
     updateHUD();
     document.getElementById('phoenix-clear-stats').innerHTML =
-      `MOTHERSHIP DESTROYED!<br>Level Bonus: <b>+${bonus.toLocaleString('nl-NL')}</b>`;
+      NeonI18n.t('ph.clearStats', { bonus: bonus.toLocaleString(NeonI18n.locale()) });
     document.getElementById('phoenix-clear-panel').classList.remove('hidden');
   }
 
@@ -388,19 +388,19 @@ window.NeonPhoenix = (() => {
     const shieldEl = document.getElementById('phoenix-shield');
     const hiscoreEl = document.getElementById('phoenix-hiscore');
 
-    if (scoreEl) scoreEl.textContent = S.score.toLocaleString('nl-NL');
+    if (scoreEl) scoreEl.textContent = S.score.toLocaleString(NeonI18n.locale());
     if (waveEl) waveEl.textContent = `L${S.level} · W${S.wave === 3 ? 'BOSS' : S.wave}`;
-    if (hiscoreEl) hiscoreEl.textContent = S.hiscore.toLocaleString('nl-NL');
+    if (hiscoreEl) hiscoreEl.textContent = S.hiscore.toLocaleString(NeonI18n.locale());
     if (livesEl) livesEl.textContent = '🚀'.repeat(Math.max(0, S.lives));
     if (shieldEl) {
       if (S.shieldActive) {
-        shieldEl.textContent = '⚡ ACTIEF!';
+        shieldEl.textContent = NeonI18n.t('ph.active');
         shieldEl.style.color = '#00f0ff';
       } else if (S.shieldCooldown > 0) {
         shieldEl.textContent = `${Math.ceil(S.shieldCooldown / 60)}s`;
         shieldEl.style.color = '#ff8a00';
       } else {
-        shieldEl.textContent = 'GEREED';
+        shieldEl.textContent = NeonI18n.t('ph.ready');
         shieldEl.style.color = '#3dff6b';
       }
     }
@@ -537,7 +537,7 @@ window.NeonPhoenix = (() => {
             S.shake = 25;
             burst(ms.x, ms.y, '#ff4d6d', 60, 8);
             burst(ms.x, ms.y, '#ffe94d', 50, 7);
-            floater(ms.x, ms.y - 20, 'COMMANDER DESTROYED! +5000', '#ffe94d');
+            floater(ms.x, ms.y - 20, NeonI18n.t('ph.commander'), '#ffe94d');
             S.score += ms.pts;
             updateHUD();
             setTimeout(() => levelClear(), 1200);
@@ -561,7 +561,7 @@ window.NeonPhoenix = (() => {
         if (S.shieldActive) {
           sfx.hit();
           burst(el.x, el.y, '#00f0ff', 10, 3);
-          floater(el.x, el.y, 'BLOCKED!', '#00f0ff');
+          floater(el.x, el.y, NeonI18n.t('ph.blocked'), '#00f0ff');
         } else {
           killPlayer();
         }
@@ -612,7 +612,7 @@ window.NeonPhoenix = (() => {
       if (Math.hypot(b.x - player.x, b.y - player.y) < (S.shieldActive ? 32 : 18)) {
         if (S.shieldActive) {
           burst(b.x, b.y, '#00f0ff', 18, 4);
-          floater(b.x, b.y, 'SHIELD SMASH! +200', '#00f0ff');
+          floater(b.x, b.y, NeonI18n.t('ph.smash'), '#00f0ff');
           S.score += 200;
           birds.splice(i, 1);
           updateHUD();
@@ -927,6 +927,7 @@ window.NeonPhoenix = (() => {
   function init() {
     canvas = document.getElementById('phoenix-canvas');
     if (!canvas) return;
+    NeonI18n.onChange(updateHUD);
     ctx = canvas.getContext('2d');
     canvas.width = CW;
     canvas.height = CH;
