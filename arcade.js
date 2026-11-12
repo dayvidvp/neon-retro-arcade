@@ -158,16 +158,21 @@ window.NeonArcade = (() => {
     if (window.NeonPhoenix && typeof window.NeonPhoenix.pause === 'function') {
       window.NeonPhoenix.pause();
     }
+    if (window.NeonMissile && typeof window.NeonMissile.pause === 'function') {
+      window.NeonMissile.pause();
+    }
 
     const lobby = document.getElementById('arcade-lobby');
     const panicContainer = document.getElementById('neon-panic-container');
     const breakoutContainer = document.getElementById('neon-breakout-container');
     const phoenixContainer = document.getElementById('neon-phoenix-container');
+    const missileContainer = document.getElementById('neon-missile-container');
 
     if (lobby) lobby.classList.remove('hidden');
     if (panicContainer) panicContainer.classList.add('hidden');
     if (breakoutContainer) breakoutContainer.classList.add('hidden');
     if (phoenixContainer) phoenixContainer.classList.add('hidden');
+    if (missileContainer) missileContainer.classList.add('hidden');
 
     S.activeGame = null;
     updateLobbyStats();
@@ -181,6 +186,7 @@ window.NeonArcade = (() => {
     const panicContainer = document.getElementById('neon-panic-container');
     const breakoutContainer = document.getElementById('neon-breakout-container');
     const phoenixContainer = document.getElementById('neon-phoenix-container');
+    const missileContainer = document.getElementById('neon-missile-container');
 
     if (lobby) lobby.classList.add('hidden');
 
@@ -189,6 +195,7 @@ window.NeonArcade = (() => {
       if (panicContainer) panicContainer.classList.remove('hidden');
       if (breakoutContainer) breakoutContainer.classList.add('hidden');
       if (phoenixContainer) phoenixContainer.classList.add('hidden');
+      if (missileContainer) missileContainer.classList.add('hidden');
       if (window.NeonPanic && typeof window.NeonPanic.focus === 'function') {
         window.NeonPanic.focus();
       }
@@ -197,6 +204,7 @@ window.NeonArcade = (() => {
       if (breakoutContainer) breakoutContainer.classList.remove('hidden');
       if (panicContainer) panicContainer.classList.add('hidden');
       if (phoenixContainer) phoenixContainer.classList.add('hidden');
+      if (missileContainer) missileContainer.classList.add('hidden');
       if (window.NeonBreakout && typeof window.NeonBreakout.start === 'function') {
         window.NeonBreakout.start();
       }
@@ -205,8 +213,18 @@ window.NeonArcade = (() => {
       if (phoenixContainer) phoenixContainer.classList.remove('hidden');
       if (panicContainer) panicContainer.classList.add('hidden');
       if (breakoutContainer) breakoutContainer.classList.add('hidden');
+      if (missileContainer) missileContainer.classList.add('hidden');
       if (window.NeonPhoenix && typeof window.NeonPhoenix.start === 'function') {
         window.NeonPhoenix.start();
+      }
+    } else if (gameId === 'missile') {
+      S.activeGame = 'missile';
+      if (missileContainer) missileContainer.classList.remove('hidden');
+      if (panicContainer) panicContainer.classList.add('hidden');
+      if (breakoutContainer) breakoutContainer.classList.add('hidden');
+      if (phoenixContainer) phoenixContainer.classList.add('hidden');
+      if (window.NeonMissile && typeof window.NeonMissile.start === 'function') {
+        window.NeonMissile.start();
       }
     }
   }
@@ -215,6 +233,7 @@ window.NeonArcade = (() => {
     const panicHi = localStorage.getItem('neonpanic.hi') || '0';
     const breakoutHi = localStorage.getItem('neonbreakout.hi') || '0';
     const phoenixHi = localStorage.getItem('neonphoenix.hi') || '0';
+    const missileHi = localStorage.getItem('neonmissile.hi') || '0';
     const panicGal = (() => {
       try { return JSON.parse(localStorage.getItem('neonpanic.gallery') || '[]').length; } catch(e) { return 0; }
     })();
@@ -223,11 +242,13 @@ window.NeonArcade = (() => {
     const elPanicGal = document.getElementById('arcade-gal-panic');
     const elBreakoutHi = document.getElementById('arcade-hi-breakout');
     const elPhoenixHi = document.getElementById('arcade-hi-phoenix');
+    const elMissileHi = document.getElementById('arcade-hi-missile');
 
     if (elPanicHi) elPanicHi.textContent = (+panicHi).toLocaleString(NeonI18n.locale());
     if (elPanicGal) elPanicGal.textContent = panicGal;
     if (elBreakoutHi) elBreakoutHi.textContent = (+breakoutHi).toLocaleString(NeonI18n.locale());
     if (elPhoenixHi) elPhoenixHi.textContent = (+phoenixHi).toLocaleString(NeonI18n.locale());
+    if (elMissileHi) elMissileHi.textContent = (+missileHi).toLocaleString(NeonI18n.locale());
   }
 
   // Initialisatie bij laden
@@ -236,6 +257,7 @@ window.NeonArcade = (() => {
     const btnPlayPanic = document.getElementById('btn-play-panic');
     const btnPlayBreakout = document.getElementById('btn-play-breakout');
     const btnPlayPhoenix = document.getElementById('btn-play-phoenix');
+    const btnPlayMissile = document.getElementById('btn-play-missile');
     const btnArcadeCrt = document.getElementById('arcade-btn-crt');
     const btnArcadeAudio = document.getElementById('arcade-btn-audio');
     const btnCoin = document.getElementById('arcade-btn-coin');
@@ -243,6 +265,7 @@ window.NeonArcade = (() => {
     if (btnPlayPanic) btnPlayPanic.addEventListener('click', () => launchGame('panic'));
     if (btnPlayBreakout) btnPlayBreakout.addEventListener('click', () => launchGame('breakout'));
     if (btnPlayPhoenix) btnPlayPhoenix.addEventListener('click', () => launchGame('phoenix'));
+    if (btnPlayMissile) btnPlayMissile.addEventListener('click', () => launchGame('missile'));
     if (btnArcadeCrt) btnArcadeCrt.addEventListener('click', () => toggleCRT());
     if (btnArcadeAudio) btnArcadeAudio.addEventListener('click', toggleMute);
     if (btnCoin) btnCoin.addEventListener('click', () => {

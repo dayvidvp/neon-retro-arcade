@@ -239,6 +239,7 @@ html, body {
 .panic-art { background: radial-gradient(circle at center, #2e1050 0%, #060414 75%); }
 .breakout-art { background: radial-gradient(circle at center, #0a3350 0%, #060414 75%); }
 .phoenix-art { background: radial-gradient(circle at center, #42103a 0%, #060414 75%); }
+.missile-art { background: radial-gradient(circle at center, #3a1c0d 0%, #060414 75%); }
 .invaders-art { background: radial-gradient(circle at center, #300f2e 0%, #060414 75%); }
 .pac-art { background: radial-gradient(circle at center, #3a320d 0%, #060414 75%); }
 .asteroids-art { background: radial-gradient(circle at center, #1b263b 0%, #060414 75%); }
@@ -395,7 +396,7 @@ html, body {
   from { transform: scale(1); }
   to { transform: scale(1.18); filter: drop-shadow(0 0 10px #ff2050); }
 }
-#lives, #breakout-lives { color: var(--pink) !important; text-shadow: 0 0 10px rgba(255, 61, 242, .7) !important; letter-spacing: 2px; }
+#lives, #breakout-lives, #missile-lives { color: var(--pink) !important; text-shadow: 0 0 10px rgba(255, 61, 242, .7) !important; letter-spacing: 2px; }
 .progress { flex: 1; }
 .progress .label span { color: #fff; }
 .bar {
