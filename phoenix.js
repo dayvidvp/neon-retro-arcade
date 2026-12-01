@@ -918,8 +918,16 @@ window.NeonPhoenix = (() => {
     ctx.restore();
   }
 
-  function loop() {
-    update();
+  // Vaste timestep: 60 updates/s, los van de verversingsfrequentie van het scherm.
+  const STEP = 1 / 60;
+  let last = 0, acc = 0;
+  function loop(now) {
+    if (now === undefined) now = performance.now();
+    if (!last) last = now;
+    // Begrensd op 0,1 s zodat er na tab-wissel of hapering geen inhaalsprong is.
+    acc += Math.min(0.1, (now - last) / 1000);
+    last = now;
+    while (acc >= STEP) { update(); acc -= STEP; }
     render();
     animId = requestAnimationFrame(loop);
   }
