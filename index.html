@@ -123,7 +123,35 @@
           </div>
         </div>
 
-        <!-- CABINET 4: NEON PAC-MAZE -->
+        <!-- CABINET 4: NEON AEGIS -->
+        <div class="cabinet-card active-cabinet" id="cab-aegis">
+          <div class="cabinet-badge new" data-i18n="hall.new">★ NEW! PLAYABLE</div>
+          <div class="cabinet-screen">
+            <div class="screen-art missile-art">
+              <div class="art-icon">🛡️ ☄️</div>
+              <div class="art-pulse"></div>
+            </div>
+            <div class="cabinet-screen-glass"></div>
+          </div>
+          <div class="cabinet-info">
+            <div class="cabinet-header-row">
+              <h3>NEON AEGIS</h3>
+              <span class="cabinet-year">1980</span>
+            </div>
+            <div class="cabinet-genre">Missile Command Style · Arc Sky Defender</div>
+            <p class="cabinet-desc" data-i18n="cab.missile.desc">Swing the tower cannon across its arc and blast falling meteors out of the neon sky. Every bomber that reaches the ground costs you a shield!</p>
+            <div class="cabinet-features"><span data-i18n="cab.missile.f1">Swinging Turret</span> · <span data-i18n="cab.missile.f2">Blast Radius</span> · <span data-i18n="cab.missile.f3">Endless Waves</span></div>
+            <div class="cabinet-stats">
+              <span>Hi-Score: <b id="arcade-hi-missile">0</b></span>
+              <span><span data-i18n="hall.levels">Levels:</span> <b data-i18n="common.infinite">Infinite</b></span>
+            </div>
+            <button id="btn-play-missile" class="btn btn-arcade-play">
+              <span class="btn-glimmer"></span><span data-i18n="hall.playBtn">▶ INSERT COIN & PLAY</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CABINET 5: NEON PAC-MAZE -->
         <div class="cabinet-card upcoming-cabinet">
           <div class="cabinet-badge wait" data-i18n="hall.soon">⏳ COMING SOON</div>
           <div class="cabinet-screen">
@@ -146,7 +174,7 @@
           </div>
         </div>
 
-        <!-- CABINET 5: NEON ASTEROIDS 360 -->
+        <!-- CABINET 6: NEON ASTEROIDS 360 -->
         <div class="cabinet-card upcoming-cabinet">
           <div class="cabinet-badge wait" data-i18n="hall.soon">⏳ COMING SOON</div>
           <div class="cabinet-screen">
@@ -447,6 +475,53 @@
       </div>
     </div>
 
+    <!-- ==================== GAME 4: NEON AEGIS CONTAINER ==================== -->
+    <div id="neon-missile-container" class="game-instance hidden">
+      <header id="missile-hud" class="hud-bar">
+        <button class="btn-icon btn-to-arcade" title="Back to the Arcade cabinet selection" data-i18n-title="common.toArcadeTitle" data-i18n="common.arcade">🕹️ ARCADE</button>
+        <div class="stat"><span class="label" data-i18n="common.score">SCORE</span><span id="missile-score">0</span></div>
+        <div class="stat"><span class="label" data-i18n="ms.hud.wave">WAVE</span><span id="missile-wave">1</span></div>
+        <div class="stat"><span class="label" data-i18n="common.lives">LIVES</span><span id="missile-lives">🛡️🛡️🛡️</span></div>
+        <div class="stat"><span class="label" data-i18n="common.hiscore">HI-SCORE</span><span id="missile-hiscore">0</span></div>
+        <button class="btn-icon btn-lang"></button>
+      </header>
+
+      <div id="missile-stage" class="game-stage">
+        <canvas id="missile-canvas"></canvas>
+
+        <!-- AEGIS MENU -->
+        <div class="panel" id="missile-menu-panel">
+          <h1>NEON<span>AEGIS</span></h1>
+          <p class="tag" data-i18n="ms.tag">One tower, one swinging cannon, an endless rain of neon meteors. Hold the line!</p>
+          <button id="btn-missile-start" class="btn" data-i18n="ms.start">START DEFENSE</button>
+          <button type="button" class="btn ghost btn-to-arcade" data-i18n="common.toArcade">🕹️ TO ARCADE</button>
+
+          <div class="controls" style="margin-top: 24px;">
+            <div data-i18n-html="ms.ctl.rotate"><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> = swing the cannon across the arc</div>
+            <div data-i18n-html="ms.ctl.fire"><kbd>SPACE</kbd> = fire (hold for a stream of shots)</div>
+            <div style="color: #ffe94d; font-size: 11px;" data-i18n="ms.ctl.tip">💡 Every hit explodes: catch a cluster of meteors in one blast for extra points!</div>
+            <div data-i18n-html="ms.ctl.keys"><kbd>P</kbd> pause &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>C</kbd> CRT filter &nbsp; <kbd>ESC</kbd> arcade</div>
+          </div>
+        </div>
+
+        <!-- AEGIS PAUSE -->
+        <div class="panel small hidden" id="missile-pause-panel">
+          <h2 data-i18n="common.pause">PAUSE</h2>
+          <p data-i18n-html="common.pauseHint">Press <kbd>P</kbd> to continue playing</p>
+          <button id="btn-missile-resume" class="btn" data-i18n="common.resume">RESUME</button>
+          <button type="button" class="btn ghost btn-to-arcade" data-i18n="common.toArcade">🕹️ TO ARCADE</button>
+        </div>
+
+        <!-- AEGIS GAME OVER -->
+        <div class="panel hidden" id="missile-gameover-panel">
+          <h2 class="red" data-i18n="common.gameOver">GAME OVER</h2>
+          <p id="missile-go-stats"></p>
+          <button id="btn-missile-restart" class="btn" data-i18n="common.retry">RETRY ⏎</button>
+          <button type="button" class="btn ghost btn-to-arcade" data-i18n="common.toArcade">🕹️ TO ARCADE</button>
+        </div>
+      </div>
+    </div>
+
   </div> <!-- /#arcade-shell -->
 
   <!-- SCRIPTS -->
@@ -455,5 +530,6 @@
   <script src="panic.js"></script>
   <script src="breakout.js"></script>
   <script src="phoenix.js"></script>
+  <script src="missile.js"></script>
 </body>
 </html>
