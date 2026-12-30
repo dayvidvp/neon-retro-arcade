@@ -219,7 +219,8 @@
         <div class="stat"><span class="label" data-i18n="common.lives">LIVES</span><span id="lives"></span></div>
         <div class="stat"><span class="label" data-i18n="common.hiscore">HI-SCORE</span><span id="hiscore">0</span></div>
         <div class="hud-toggles">
-          <button id="btn-toggle-crt" class="btn-icon" title="Toggle CRT scanlines (C)" data-i18n-title="pn.crtTitle">📺 CRT</button>
+          <button id="btn-pause" class="btn-icon btn-pause" title="Pause" data-i18n-title="common.pause">⏸</button>
+        <button id="btn-toggle-crt" class="btn-icon" title="Toggle CRT scanlines (C)" data-i18n-title="pn.crtTitle">📺 CRT</button>
           <button id="btn-open-gallery" class="btn-icon" title="View gallery" data-i18n-title="pn.galleryTitle">🖼️</button>
           <button class="btn-icon btn-lang"></button>
         </div>
@@ -329,6 +330,7 @@
         <div class="panel small hidden" id="pause">
           <h2 data-i18n="common.pause">PAUSE</h2>
           <p data-i18n-html="common.pauseHint">Press <kbd>P</kbd> to continue playing</p>
+          <button id="btn-resume" class="btn" data-i18n="common.resume">RESUME</button>
           <button type="button" class="btn ghost btn-to-arcade" style="margin-top: 15px;" data-i18n="common.backToArcade">🕹️ BACK TO ARCADE</button>
         </div>
 
@@ -374,6 +376,7 @@
         <div class="stat"><span class="label" data-i18n="common.level">LEVEL</span><span id="breakout-level">1</span></div>
         <div class="stat"><span class="label" data-i18n="common.lives">LIVES</span><span id="breakout-lives">❤️❤️❤️</span></div>
         <div class="stat"><span class="label" data-i18n="common.hiscore">HI-SCORE</span><span id="breakout-hiscore">0</span></div>
+        <button id="btn-breakout-pause" class="btn-icon btn-pause" title="Pause" data-i18n-title="common.pause">⏸</button>
         <button class="btn-icon btn-lang"></button>
       </header>
 
@@ -429,6 +432,7 @@
         <div class="stat"><span class="label" data-i18n="ph.hud.wave">WAVE</span><span id="phoenix-wave">L1 · W1</span></div>
         <div class="stat"><span class="label" data-i18n="common.lives">LIVES</span><span id="phoenix-lives">🚀🚀🚀</span></div>
         <div class="stat"><span class="label" data-i18n="common.hiscore">HI-SCORE</span><span id="phoenix-hiscore">0</span></div>
+        <button id="btn-phoenix-pause" class="btn-icon btn-pause" title="Pause" data-i18n-title="common.pause">⏸</button>
         <button class="btn-icon btn-lang"></button>
       </header>
 
@@ -472,6 +476,9 @@
           <button id="btn-phoenix-restart" class="btn" data-i18n="common.retry">RETRY ⏎</button>
           <button type="button" class="btn ghost btn-to-arcade" data-i18n="common.toArcade">🕹️ TO ARCADE</button>
         </div>
+      </div>
+      <div class="touch-actions">
+        <button id="btn-phoenix-shield-touch" class="btn" data-i18n="ph.touch.shield">SHIELD</button>
       </div>
     </div>
 

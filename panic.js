@@ -1238,6 +1238,8 @@
     else if (S.state === 'paused') { S.state = 'playing'; showPanel(null); }
   }
 
+  document.getElementById('btn-resume')?.addEventListener('click', togglePause);
+  document.getElementById('btn-pause')?.addEventListener('click', togglePause);
   document.getElementById('btn-start').addEventListener('click', newGame);
   document.getElementById('btn-next').addEventListener('click', nextLevel);
   document.getElementById('btn-restart').addEventListener('click', newGame);
