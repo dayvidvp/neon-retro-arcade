@@ -786,13 +786,15 @@ window.NeonBreakout = (() => {
       const touch = e.touches[0];
       const rect = canvas.getBoundingClientRect();
       const scaleX = CW / rect.width;
-      paddle.targetX = (touch.clientX - rect.left) * scaleX - paddle.w / 2;
+      paddle.targetX = Math.max(0, Math.min(CW - paddle.w, (touch.clientX - rect.left) * scaleX - paddle.w / 2));
     }, { passive: false });
 
     canvas.addEventListener('touchstart', (e) => {
       e.preventDefault();
       const rect = canvas.getBoundingClientRect();
-      paddle.targetX = (e.touches[0].clientX - rect.left) * (CW / rect.width) - paddle.w / 2;
+      // Paddle direct naar de vinger, zodat een vastzittende bal vanaf de juiste plek vertrekt
+      paddle.targetX = Math.max(0, Math.min(CW - paddle.w, (e.touches[0].clientX - rect.left) * (CW / rect.width) - paddle.w / 2));
+      paddle.x = paddle.targetX;
       balls.forEach((b) => { if (b.stuck) b.stuck = false; });
       fireLaser();
     }, { passive: false });
@@ -800,6 +802,7 @@ window.NeonBreakout = (() => {
     // Knoppen
     document.getElementById('btn-breakout-start')?.addEventListener('click', newGame);
     document.getElementById('btn-breakout-restart')?.addEventListener('click', newGame);
+    document.getElementById('btn-breakout-pause')?.addEventListener('click', togglePause);
     document.getElementById('btn-breakout-next')?.addEventListener('click', nextLevel);
     document.getElementById('btn-breakout-resume')?.addEventListener('click', togglePause);
 
@@ -810,6 +813,7 @@ window.NeonBreakout = (() => {
   return {
     start() {
       if (!canvas) init();
+      if (S.state === 'paused') return; // hervat via pauzepaneel i.p.v. sessie wissen
       newGame();
     },
     pause() {

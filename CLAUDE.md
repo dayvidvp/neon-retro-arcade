@@ -32,5 +32,3 @@ Geen build nodig: open `index.html` in een browser, of serveer de map statisch, 
 - HTML: `data-i18n="sleutel"` (tekst), `data-i18n-html` (markup zoals `<kbd>`), `data-i18n-title`, `data-i18n-placeholder`, `data-i18n-content`. Zet de Engelse tekst ook in de HTML zelf als fallback.
 - JS/canvas: `NeonI18n.t('sleutel', { n: 5 })` (vervangt `{n}`); getallen met `toLocaleString(NeonI18n.locale())`. Tekst die éénmalig wordt opgebouwd (HUD, panelen) opnieuw renderen via `NeonI18n.onChange(fn)`.
 - Nieuwe tekst = sleutel in beide dictionaries + gebruik; geen hardgecodeerde UI-tekst in HTML/JS.
-
-

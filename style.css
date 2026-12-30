@@ -727,7 +727,6 @@ kbd {
 #touch { display: none; width: min(calc(100vw - 20px), 520px); justify-content: space-between; align-items: center; }
 @media (pointer: coarse) {
   #touch { display: flex; }
-  #hud, #stage, .hud-bar, .game-stage { width: min(calc(100vw - 20px), calc((100vh - 260px) * 4 / 3)); }
 }
 .dpad { position: relative; width: 150px; height: 150px; }
 .dpad button, #t-draw {
@@ -764,6 +763,21 @@ button, .btn, .cabinet-card { touch-action: manipulation; -webkit-tap-highlight-
   .touch-actions { display: flex; justify-content: center; width: min(calc(100vw - 20px), 520px); margin-top: 10px; }
   .touch-actions .btn { min-height: 64px; min-width: 160px; font-size: 18px; }
   .btn { min-height: 48px; }
-  .game-stage { width: min(calc(100vw - 20px), calc((100vh - 200px) * 4 / 3)); }
-  #stage { width: min(calc(100vw - 20px), calc((100vh - 260px) * 4 / 3)); }
+  .btn-icon, .status-pill { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  /* Panic heeft een d-pad onder de stage: iets minder hoogte beschikbaar */
+  #hud, #stage { width: min(calc(100vw - 20px), calc((100vh - 260px) * 4 / 3)); }
+  .hud-bar, .game-stage { width: min(calc(100vw - 20px), calc((100vh - 200px) * 4 / 3)); }
+}
+@media (pointer: coarse), (max-width: 900px) {
+  #hud, .hud-bar { flex-wrap: wrap; gap: 6px 10px; }
+  #hud .stat, .hud-bar .stat { min-width: 0; }
+  #hud .progress { flex: 1 1 140px; }
+}
+/* 100vh telt de adresbalk mee op tablets; dvh = zichtbare hoogte */
+@supports (height: 100dvh) {
+  #arcade-shell { height: 100dvh; }
+  @media (pointer: coarse) {
+    #hud, #stage { width: min(calc(100vw - 20px), calc((100dvh - 260px) * 4 / 3)); }
+    .hud-bar, .game-stage { width: min(calc(100vw - 20px), calc((100dvh - 200px) * 4 / 3)); }
+  }
 }

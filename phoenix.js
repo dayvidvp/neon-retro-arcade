@@ -371,6 +371,8 @@ window.NeonPhoenix = (() => {
     updateHUD();
   }
 
+  let fireTouchId = null; // identifier van de vinger die stuurt en vuurt
+
   function togglePause() {
     if (S.state === 'playing') {
       S.state = 'paused';
@@ -432,6 +434,7 @@ window.NeonPhoenix = (() => {
     }
 
     if (player.cool > 0) player.cool--;
+    if (fireTouchId !== null) firePlayerLaser();
 
     // Speler positie
     player.x += player.vx;
@@ -977,28 +980,36 @@ window.NeonPhoenix = (() => {
       firePlayerLaser();
     });
 
-    canvas.addEventListener('touchmove', (e) => {
-      e.preventDefault();
-      const touch = e.touches[0];
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = CW / rect.width;
-      player.x = (touch.clientX - rect.left) * scaleX;
-    }, { passive: false });
-
-    // Tik = bewegen + schieten (preventDefault voorkomt dubbele emulated click)
+    // Touch: eerste vinger op het canvas stuurt en vuurt continu (tot touchend/touchcancel)
+    const touchX = (t) => { const r = canvas.getBoundingClientRect(); return (t.clientX - r.left) * (CW / r.width); };
+    const findTouch = (list) => Array.from(list).find((t) => t.identifier === fireTouchId);
     canvas.addEventListener('touchstart', (e) => {
       e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      player.x = (e.touches[0].clientX - rect.left) * (CW / rect.width);
+      if (fireTouchId !== null) return;
+      const t = e.changedTouches[0];
+      fireTouchId = t.identifier;
+      player.x = touchX(t);
       firePlayerLaser();
     }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const t = findTouch(e.touches);
+      if (t) player.x = touchX(t);
+    }, { passive: false });
+    const endTouch = (e) => {
+      e.preventDefault();
+      if (findTouch(e.changedTouches)) fireTouchId = null;
+    };
+    canvas.addEventListener('touchend', endTouch, { passive: false });
+    canvas.addEventListener('touchcancel', endTouch, { passive: false });
 
     // Knoppen
     document.getElementById('btn-phoenix-start')?.addEventListener('click', newGame);
     document.getElementById('btn-phoenix-restart')?.addEventListener('click', newGame);
     document.getElementById('btn-phoenix-next')?.addEventListener('click', nextLevel);
     document.getElementById('btn-phoenix-resume')?.addEventListener('click', togglePause);
-    document.getElementById('btn-phoenix-shield-touch')?.addEventListener('click', activateShield);
+    document.getElementById('btn-phoenix-shield-touch')?.addEventListener('pointerdown', (e) => { e.preventDefault(); activateShield(); });
+    document.getElementById('btn-phoenix-pause')?.addEventListener('click', togglePause);
 
     updateHUD();
     loop();
@@ -1007,6 +1018,7 @@ window.NeonPhoenix = (() => {
   return {
     start() {
       if (!canvas) init();
+      if (S.state === 'paused') return; // hervat via pauzepaneel i.p.v. sessie wissen
       newGame();
     },
     pause() {
