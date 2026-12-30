@@ -790,9 +790,12 @@ window.NeonBreakout = (() => {
     }, { passive: false });
 
     canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      paddle.targetX = (e.touches[0].clientX - rect.left) * (CW / rect.width) - paddle.w / 2;
       balls.forEach((b) => { if (b.stuck) b.stuck = false; });
       fireLaser();
-    });
+    }, { passive: false });
 
     // Knoppen
     document.getElementById('btn-breakout-start')?.addEventListener('click', newGame);

@@ -985,6 +985,14 @@ window.NeonPhoenix = (() => {
       player.x = (touch.clientX - rect.left) * scaleX;
     }, { passive: false });
 
+    // Tik = bewegen + schieten (preventDefault voorkomt dubbele emulated click)
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      player.x = (e.touches[0].clientX - rect.left) * (CW / rect.width);
+      firePlayerLaser();
+    }, { passive: false });
+
     // Knoppen
     document.getElementById('btn-phoenix-start')?.addEventListener('click', newGame);
     document.getElementById('btn-phoenix-restart')?.addEventListener('click', newGame);
